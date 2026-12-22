@@ -2,7 +2,7 @@ export const SITE = {
   title: 'A Day on Paper',
   tagline: "A small room for things that don't quite belong anywhere else.",
   description:
-    'Step into a room cut from paper: projects live on the monitor, notes rest on the coffee table, and a book on the shelf tells you more about me.',
+    'Step into a room cut from paper: projects live on the monitor, research rests on the coffee table, and a book on the shelf tells you more about me.',
 };
 
 export const WORKS = [

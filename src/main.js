@@ -7,7 +7,8 @@ import gsap from 'gsap';
 import { sampleDay, periodName, formatTime } from './daycycle.js';
 import { createLofi } from './lofi.js';
 import { STATIONS, HOTSPOTS, SCREEN_CORNERS, BOOK, HINTS, BACK_LABEL } from './stations.js';
-import { SITE, WORKS, POSTS, ABOUT } from './content.js';
+import { SITE, WORKS, ABOUT } from './content.js';
+import { RESEARCH } from './research.js';
 
 const $ = (id) => document.getElementById(id);
 const V3 = (a) => new THREE.Vector3(...a);
@@ -647,20 +648,27 @@ const notebook = $('notebook');
 const notebookPage = $('notebook-page');
 let openPost = -1;
 function renderNotebook() {
+  notebookPage.scrollTop = 0;
   if (openPost >= 0) {
-    const p = POSTS[openPost];
+    const p = RESEARCH[openPost];
     notebookPage.innerHTML = `
-      <div class="nb-head"><h2>${p.title}</h2></div>
-      <p class="nb-date">${p.date}</p>
-      <div class="nb-article rich-text">${renderRichText(p.body)}</div>
-      <button class="nb-back" data-back>← Back to index</button>`;
+      <button class="nb-back" data-back>← Research index</button>
+      <div class="nb-head research-heading"><h2>${escapeHTML(p.title)}</h2></div>
+      <p class="research-tags">${escapeHTML(p.tags)}</p>
+      <div class="research-article">
+        <p>${escapeHTML(p.body)}</p>
+        ${p.architecture.length ? `<h3>System overview</h3><ol class="research-flow">${p.architecture.map(n => `<li>${escapeHTML(n)}</li>`).join('')}</ol>` : ''}
+        ${p.results ? `<h3>Evidence</h3><p>${escapeHTML(p.results)}</p>` : ''}
+        ${p.figures.map(f => `<figure><img src="${f.src}" alt="${escapeHTML(f.caption)}"><figcaption>${escapeHTML(f.caption)}</figcaption></figure>`).join('')}
+        ${p.limits ? `<p>${escapeHTML(p.limits)}</p>` : ''}
+        <p class="research-status">${escapeHTML(p.status)}</p>
+      </div>`;
   } else {
     notebookPage.innerHTML = `
-      <div class="nb-head"><h2>Notes</h2><span>autumn · 2026</span></div>
+      <div class="nb-head"><h2>Research</h2><span>Portfolio</span></div>
+      <p class="research-intro">I study how agents plan, discover environmental rules and interact under real-time constraints.</p>
       <div class="nb-list">
-        ${POSTS.map(
-          (p, i) => `<button class="nb-row" data-i="${i}"><span class="nb-row__n">${String(i + 1).padStart(2, '0')}</span><span class="nb-row__t">${p.title}</span><span class="nb-row__d">${p.date}</span><span class="nb-row__tag">Read</span></button>`
-        ).join('')}
+        ${RESEARCH.map((p, i) => `<button class="nb-row research-row" data-i="${i}"><span class="nb-row__n">${String(i + 1).padStart(2, '0')}</span><span class="nb-row__t">${escapeHTML(p.title)}<small>${escapeHTML(p.tags)}</small></span><span aria-hidden="true">↗</span></button>`).join('')}
       </div>`;
   }
 }

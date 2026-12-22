@@ -15,7 +15,7 @@ export const STATIONS = {
 export const HOTSPOTS = {
   home: [
     { id: 'monitor', pos: [-1.85, 1.75, 1.03], r: 0.42, tag: 'Monitor · W to view works', action: 'works' },
-    { id: 'notebook', pos: [0.02, 1.0, 0.5], r: 0.3, tag: 'Notebook · R to pick up', action: 'notes' },
+    { id: 'notebook', pos: [0.02, 1.0, 0.5], r: 0.3, tag: 'Research notebook · R to pick up', action: 'notes' },
     { id: 'shelf', pos: [-1.35, 3.72, -1.92], r: 0.4, tag: 'Bookshelf · B for about', action: 'about' },
     { id: 'window', pos: [0.03, 2.75, -2.2], r: 0.6, tag: 'Window · Click for rain', action: 'rain' },
     { id: 'clock', pos: [1.639, 3.806, -2.25], r: 0.3, tag: 'Clock · Drag the hands', action: 'clock' },
@@ -40,7 +40,7 @@ export const SCREEN_CORNERS = [
 export const BOOK = { pos: [-1.374, 3.765, -1.915], size: [0.075, 0.3, 0.05] };
 
 export const HINTS = {
-  home: 'W Works · R Notebook · B Bookshelf · M Record player · T Top view · Drag to look · Scroll through time',
+  home: 'W Works · R Research · B Bookshelf · M Record player · T Top view · Drag to look · Scroll through time',
   works: 'Click the monitor to unlock · Esc back to room',
   notes: 'Choose an entry to read · Esc to put down',
   about: 'Click the lamp to toggle it · Esc back to room',
